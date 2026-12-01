@@ -40,6 +40,7 @@ _PHYSICAL_RE = re.compile(
 _NON_CYBER_RE = re.compile(
     r"\b(sales|account executive|marketing|recruit\w*|customer success|counsel|attorney|"
     r"paralegal|payroll|billing|nurse|pharmac\w+)\b", re.I)
+_INTERN_RE = re.compile(r"\b(intern|interns|internship|co-?op)\b", re.I)
 
 
 def match_keyword(title: str):
@@ -60,6 +61,11 @@ def match_keyword(title: str):
     return None
 
 
+def is_intern(title: str) -> bool:
+    """Internship / co-op titles (excluded by default; `--include-interns` keeps them)."""
+    return bool(_INTERN_RE.search(title or ""))
+
+
 # ---------------------------------------------------------------- level match
 _SENIOR_RE = re.compile(
     r"\b(senior|sr|staff|principal|lead|manager|mgr|director|architect|head|vp|"
@@ -68,11 +74,16 @@ _ROMAN_RE = re.compile(r"(?<![A-Za-z])(?:II|III|IV|V|VI|VII)(?![A-Za-z])")  # ca
 _LEVEL_RE = re.compile(r"\b(?:level|lvl|grade|tier|l|t|ic|p)\s*-?\s*([2-9]|\d{2,})\b", re.I)
 _TRAILING_NUM_RE = re.compile(
     r"\b(?:analyst|engineer|specialist|administrator|technician|associate|developer)\s+([2-9])\b", re.I)
-_YEARS_RE = re.compile(r"(\d{1,2})\s*\+?\s*(?:or more\s+)?(?:years|yrs)", re.I)
+# "5+ years of ... experience", "3-5 years experience", "at least 2 yrs relevant experience".
+# Group 1 is the LOWER bound, so "0-2 years" -> 0 and "3-5 years" -> 3.
+_YEARS_RE = re.compile(
+    r"(\d{1,2})\s*(?:(?:-|–|—|to)\s*\d{1,2})?\s*\+?\s*(?:or more\s+)?(?:years?|yrs?)"
+    r"(?:\s+of)?[^.\n]{0,60}?experience", re.I)
 
 
 def is_entry_level(title: str, description: str = "", max_years=None) -> bool:
-    """True unless the title carries a senior/level-2+ marker. No marker => entry."""
+    """True unless the title carries a senior/level-2+ marker. No marker => entry.
+    With max_years, also drops postings whose description asks for more years of experience."""
     if _SENIOR_RE.search(title) or _ROMAN_RE.search(title):
         return False
     if _LEVEL_RE.search(title) or _TRAILING_NUM_RE.search(title):
@@ -105,11 +116,18 @@ _US_WORD_RE = re.compile(r"\b(united states|usa|u\.s\.a?\.?|us)\b", re.I)
 _FOREIGN_RE = re.compile(
     r"\b(india|canada|germany|united kingdom|uk|ireland|china|japan|singapore|israel|brazil|mexico|"
     r"france|australia|poland|spain|netherlands|philippines|costa rica)\b", re.I)
+# Workday list pages collapse multi-location jobs into "2 Locations" / "3 Locations".
+_MULTI_LOC_RE = re.compile(r"^\s*(?:\d+\s+locations?|multiple locations?|various locations?)\s*$", re.I)
+
+
+def is_placeholder_location(loc: str) -> bool:
+    """'2 Locations' etc.: carries no place name, so it can't be judged until the detail call."""
+    return bool(loc) and bool(_MULTI_LOC_RE.match(loc))
 
 
 def location_ok(loc: str) -> bool:
-    """US or remote anywhere. Empty location is kept (shown as Unknown)."""
-    if not loc:
+    """US or remote anywhere. Empty / placeholder ('2 Locations') locations are kept (unknown)."""
+    if not loc or is_placeholder_location(loc):
         return True
     low = loc.lower()
     if "remote" in low or "anywhere" in low or "work from home" in low:
@@ -129,6 +147,10 @@ _SAL_RE = re.compile(
     r"\$\s?\d{2,3}(?:,\d{3})+(?:\.\d+)?(?:\s*(?:-|–|—|to)\s*\$?\s?\d{2,3}(?:,\d{3})+(?:\.\d+)?)?"
     r"|\$\s?\d{2,3}(?:\.\d+)?\s?[kK]\s*(?:-|–|—|to)\s*\$?\s?\d{2,3}(?:\.\d+)?\s?[kK]"
     r"|\$\s?\d{2,3}\.\d{2}\s*(?:-|–|—|to)\s*\$?\s?\d{2,3}\.\d{2}(?:\s*(?:/|per)\s*(?:hr|hour))?")
+_PAY_CTX_RE = re.compile(r"\b(?:salary|pay|base|compensation|wage|range|hourly|annual)\b", re.I)
+_NOT_PAY_CTX_RE = re.compile(
+    r"bonus|insurance|coverage|401|stipend|equity|sign-?on|reimburs|allowance|tuition|"
+    r"relocation|deductible|premium", re.I)
 
 
 def strip_html(text: str) -> str:
@@ -137,16 +159,29 @@ def strip_html(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def _last_end(rx, s):
+    end = -1
+    for m in rx.finditer(s):
+        end = m.end()
+    return end
+
+
 def find_salary(text: str) -> str:
-    """First one or two salary ranges found in free text, else ''."""
-    found = []
-    for m in _SAL_RE.finditer(strip_html(text)):
+    """Up to two salary ranges from free text, else ''. A range is looked at in the 40 characters
+    before it: ranges introduced by pay words (salary/base/range...) win, and ranges introduced by
+    bonus/insurance/401k/relocation-style words are skipped."""
+    plain = strip_html(text)
+    good, other = [], []
+    for m in _SAL_RE.finditer(plain):
         s = m.group(0).strip()
-        if s not in found:
-            found.append(s)
-        if len(found) == 2:
-            break
-    return " / ".join(found)
+        ctx = plain[max(0, m.start() - 40):m.start()]
+        pay_end, bad_end = _last_end(_PAY_CTX_RE, ctx), _last_end(_NOT_PAY_CTX_RE, ctx)
+        if bad_end > pay_end:
+            continue
+        bucket = good if pay_end >= 0 else other
+        if s not in good and s not in other:
+            bucket.append(s)
+    return " / ".join((good + other)[:2])
 
 
 # -------------------------------------------------------------------- dates

@@ -6,7 +6,7 @@ __pycache__/
 .pytest_cache/
 *.egg-info/
 
-# Generated Job Reports
+# Generated Job Reports, logs, run state (seen.json, checkpoint.json, last_run.json)
 output/
 
 # Local secrets / config (none used but just in case)

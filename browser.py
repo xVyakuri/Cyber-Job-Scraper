@@ -2,6 +2,7 @@
 Best-effort Playwright scraper for custom career sites (Apple, Google, Meta, ...).
 Generic on purpose: collects links whose text looks like a cyber/IT title and guesses location
 and date from the surrounding card text. Dates are often unavailable -> reported as 'date unknown'.
+Pages disallowed by robots.txt are skipped when a `robots` checker is passed.
 """
 from __future__ import annotations
 
@@ -17,7 +18,7 @@ _JS = """() => [...document.querySelectorAll('a[href]')].map(a => {
 _LOC_HINT = re.compile(r"(remote|,\s*[A-Z]{2}\b|united states|usa)", re.I)
 
 
-def scrape_custom(rows, log=print, headless=True, queries=None):
+def scrape_custom(rows, log=print, headless=True, queries=None, robots=None):
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
@@ -33,6 +34,10 @@ def scrape_custom(rows, log=print, headless=True, queries=None):
             tmpl = row["careers_url"]
             urls = [tmpl.replace("{query}", q.replace(" ", "+")) for q in queries] if "{query}" in tmpl else [tmpl]
             for url in urls:
+                if robots is not None and not robots.allowed(url):
+                    log(f"  [browser] {row['company']}: skipped, disallowed by robots.txt "
+                        f"(--ignore-robots to override): {url}")
+                    continue
                 page = ctx.new_page()
                 try:
                     page.goto(url, wait_until="domcontentloaded", timeout=45000)

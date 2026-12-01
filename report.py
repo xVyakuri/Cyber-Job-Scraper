@@ -14,12 +14,13 @@ COLS = [("company", "Company"), ("title", "Position"), ("posted", "Date Posted")
 
 
 def to_record(job, now):
+    note = " (updated)" if job.extra.get("date_fallback") else ""   # Greenhouse updated_at fallback
     if job.posted is None:
         posted, known = "Date unknown", False
     elif job.date_only:
-        posted, known = job.posted.strftime("%Y-%m-%d"), True
+        posted, known = job.posted.strftime("%Y-%m-%d") + note, True
     else:
-        posted, known = job.posted.astimezone().strftime("%Y-%m-%d %H:%M"), True
+        posted, known = job.posted.astimezone().strftime("%Y-%m-%d %H:%M") + note, True
     return {"company": job.company, "title": job.title, "posted": posted, "posted_known": known,
             "salary": job.salary or "Not listed", "location": job.location or "Unknown",
             "url": job.url, "source": job.source}

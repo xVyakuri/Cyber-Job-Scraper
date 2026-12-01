@@ -6,18 +6,24 @@ Do note that this repository neither tailors the application nor sends an applic
 ## Setup (Python 3.9+)
 ```
 python3 -m venv venv
-source venv/bin/activate
+source venv/bin/activate or .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 playwright install chromium
+```
+Use the following if you do not want to unrestrict the Execution Policy
+```
+powershell.exe -ExecutionPolicy Bypass -NoProfile .\venv\Scripts\Activate.ps1
 ```
 
 ## Test Install and Functionality (Optional)
 ```
 python tests/test_filters.py && python tests/test_pipeline.py
+```
 
 ## Usage
 ```
 python main.py companies    # Build companies_ats.csv for the top 500 and their careers platform
+python main.py detect       # Detects career pages that are unknown
 python main.py verify       # Probes each row to make sure queries are right
 python main.py scrape       # Scrapes and generates an output table of these positions into an html file
 ```

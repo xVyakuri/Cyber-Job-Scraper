@@ -17,6 +17,7 @@ CSV_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "companies_a
 FIELDS = ["rank", "company", "ticker", "country", "market_cap_usd", "ats_platform", "ats_id",
           "careers_url", "confidence", "status", "notes"]
 BASE = "https://companiesmarketcap.com"
+KEEP_ON_REBUILD = ("manual", "detected")   # hand edits and `detect` results survive `companies`
 
 
 # -------------------------------------------------------------- top-500 list
@@ -117,7 +118,7 @@ def classify(session, row, probe=True):
             return {"ats_platform": hit[0], "ats_id": hit[1], "careers_url": "", "confidence": hit[2],
                     "status": "ok", "notes": "auto-detected"}
     return {"ats_platform": "unknown", "ats_id": "", "careers_url": "", "confidence": "none",
-            "status": "needs-manual", "notes": "set ats_platform/ats_id or careers_url by hand"}
+            "status": "needs-manual", "notes": "run `python main.py detect` or set ats_platform/ats_id/careers_url by hand"}
 
 
 def load_csv(path=CSV_PATH):
@@ -141,7 +142,7 @@ def build(session, n=500, probe=True, workers=8, log=print):
 
     def one(row):
         old = existing.get(row["ticker"])
-        if old and old.get("confidence") == "manual":      # keep hand edits
+        if old and old.get("confidence") in KEEP_ON_REBUILD:      # keep hand edits / detect results
             return {**row, **{k: old.get(k, "") for k in FIELDS[5:]}}
         return {**row, **classify(session, row, probe)}
 
@@ -156,7 +157,7 @@ def build(session, n=500, probe=True, workers=8, log=print):
 
 
 def verify(session, rows, workers=8, log=print):
-    """Probe every non-custom row; mark status ok/failed."""
+    """Probe every API-adapter row; mark status ok/failed."""
     def one(r):
         ad = ADAPTERS.get(r["ats_platform"])
         if not ad or not r["ats_id"]:

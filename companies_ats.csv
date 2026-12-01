@@ -1,0 +1,501 @@
+rank,company,ticker,country,market_cap_usd,ats_platform,ats_id,careers_url,confidence,status,notes
+1,Apple,AAPL,United States,5098107305984,custom,,https://jobs.apple.com/en-us/search?search={query},seed,unverified,
+2,NVIDIA,NVDA,United States,3783955578880,workday,nvidia|wd5|NVIDIAExternalCareerSite,,seed,ok,
+3,Alphabet (Google),GOOG,United States,3638778134528,custom,,https://www.google.com/about/careers/applications/jobs/results/?q={query},seed,unverified,
+4,Microsoft,MSFT,United States,3529633169408,custom,,https://apply.careers.microsoft.com/careers?query={query},seed,unverified,
+5,Amazon,AMZN,United States,2832826105856,amazon,amazon,https://www.amazon.jobs,seed,ok,
+6,TSMC,TSM,Taiwan,1956441358336,custom,,https://careers.tsmc.com/en_US/careers,low,unverified,careers page guessed; no ATS fingerprint
+7,SpaceX,SPCX,United States,1877446361088,greenhouse,spacex,,high,ok,auto-detected
+8,Saudi Aramco,2222.SR,Saudi Arabia,1739051831011,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+9,Tesla,TSLA,United States,1676127109120,custom,,https://www.tesla.com/careers/search/?query={query},seed,unverified,
+10,Meta Platforms (Facebook),META,United States,1657273974784,custom,,https://www.metacareers.com/jobs?q={query},seed,unverified,
+11,Broadcom,AVGO,United States,1632820002816,custom,,https://www.broadcom.com/company/careers,low,unverified,careers page guessed; no ATS fingerprint
+12,Anthropic,ANT,United States,1480355741696,greenhouse,anthropic,,high,ok,auto-detected
+13,Eli Lilly,LLY,United States,1227339726848,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+14,Berkshire Hathaway,BRK-B,United States,1221067407360,custom,,https://berkshire.com/careers/,low,unverified,careers page guessed; no ATS fingerprint
+15,Walmart,WMT,United States,1010243534848,workday,walmart|wd5|WalmartExternal,,seed,failed,
+16,Samsung,005930.KS,South Korea,948224542224,workday,sec|wd3|Samsung_Careers,https://www.samsung.com/us/careers/,detected,ok,detected from https://sec.wd3.myworkdayjobs.com/Samsung_Careers
+17,JPMorgan Chase,JPM,United States,860696346624,oracle,jpmc.fa.oraclecloud.com|CX_1001,,seed,ok,
+18,Micron Technology,MU,United States,829693689856,workday,micron|wd1|External,,seed,ok,
+19,Visa,V,United States,793599410176,smartrecruiters,Visa,,seed,failed,
+20,AMD,AMD,United States,767711969280,workday,amd|wd1|AMD,,seed,failed,
+21,SK Hynix,000660.KS,South Korea,669670164208,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+22,Exxon Mobil,XOM,United States,661711093760,successfactors,,https://jobs.exxonmobil.com/,detected,unverified,detected from https://performancemanager4.successfactors.com
+23,Johnson & Johnson,JNJ,United States,640657522688,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+24,Mastercard,MA,United States,577432977408,workday,mastercard|wd1|CorporateCareers,,seed,ok,
+25,ASML,ASML,Netherlands,513141309440,custom,,https://www.asml.com/en/careers,low,unverified,careers page guessed; no ATS fingerprint
+26,AbbVie,ABBV,United States,503461314560,smartrecruiters,AbbVie,,seed,ok,
+27,China Construction Bank,601939.SS,China,481299380535,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+28,Costco,COST,United States,477254746112,icims,,https://careers.costco.com/,detected,unverified,detected from https://www.icims.com
+29,Palantir,PLTR,United States,434986614784,lever,palantir,,seed,ok,
+30,CXMT,688825.SS,China,418005542329,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+31,Chevron,CVX,United States,416524337152,eightfold,,https://careers.chevron.com/,detected,unverified,detected from https://chevron.eightfold.ai
+32,Coca-Cola,KO,United States,404895072256,custom,,https://www.coca-cola.com/us/en,low,unverified,careers page guessed; no ATS fingerprint
+33,Agricultural Bank of China,601288.SS,China,404546882485,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+34,Tencent,TCEHY,China,401968500000,custom,,https://careers.tencent.com/,low,unverified,careers page guessed; no ATS fingerprint
+35,Cisco,CSCO,United States,400533028864,custom,,https://jobs.cisco.com/jobs/SearchJobs/{query},seed,unverified,
+36,Procter & Gamble,PG,United States,399191769088,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+37,Roche,RO.SW,Switzerland,388845333627,phenom,,https://careers.roche.com/global/en,detected,unverified,detected from phenompeople.com
+38,ICBC,1398.HK,China,354681062362,successfactors,,https://careers.icbc.com/,detected,unverified,detected from https://rmkcdn.successfactors.com
+39,Home Depot,HD,United States,354077868032,custom,,https://careers.homedepot.com/,low,unverified,careers page guessed; no ATS fingerprint
+40,Merck,MRK,United States,348536438784,workday,msd|wd5|SearchJobs,https://jobs.merck.com/us/en,detected,ok,detected from https://msd.wd5.myworkdayjobs.com/SearchJobs
+41,General Electric,GE,United States,347846934528,custom,,https://www.ge.com/,low,unverified,careers page guessed; no ATS fingerprint
+42,Bank of China,601988.SS,China,346777403573,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+43,Oracle,ORCL,United States,340048412672,custom,,https://careers.oracle.com/en/sites/jobsearch,low,unverified,careers page guessed; no ATS fingerprint
+44,Bank of America,BAC,United States,335867674624,custom,,https://careers.bankofamerica.com/en-us/job-search?q={query},seed,unverified,
+45,Intel,INTC,United States,332984745984,workday,intel|wd1|External,,seed,ok,
+46,Palo Alto Networks,PANW,United States,326258589696,custom,,https://jobs.paloaltonetworks.com/en/search-jobs?keywords={query},seed,unverified,
+47,UnitedHealth,UNH,United States,314759315456,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+48,HSBC,HSBC,United Kingdom,284664987648,custom,,https://www.hsbc.com/careers,low,unverified,careers page guessed; no ATS fingerprint
+49,AstraZeneca,AZN,United Kingdom,281801850880,eightfold,,https://careers.astrazeneca.com/,detected,unverified,detected from https://astrazeneca.eightfold.ai
+50,Philip Morris International,PM,United States,281220448256,custom,,https://www.pmi.com,low,unverified,careers page guessed; no ATS fingerprint
+51,Novartis,NVS,Switzerland,281216057344,workday,novartis|wd3|Novartis_Careers,https://www.novartis.com/careers,detected,ok,detected from https://novartis.wd3.myworkdayjobs.com/Novartis_Careers
+52,Kweichow Moutai,600519.SS,China,278295751942,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+53,Shell,SHEL,United Kingdom,274255446016,workday,shell|wd3|shellcareers,https://shell.wd3.myworkdayjobs.com/shellcareers,detected,ok,detected from https://shell.wd3.myworkdayjobs.com/shellcareers
+54,Applied Materials,AMAT,United States,273660166144,workday,amat|wd1|External,,seed,ok,
+55,Morgan Stanley,MS,United States,273290395648,custom,,https://www.morganstanley.com/people,low,unverified,careers page guessed; no ATS fingerprint
+56,Caterpillar,CAT,United States,270312308736,custom,,https://careers.caterpillar.com/en/,low,unverified,careers page guessed; no ATS fingerprint
+57,RTX,RTX,United States,269975814144,phenom,,https://careers.rtx.com/global/en,detected,unverified,detected from phenompeople.com
+58,Texas Instruments,TXN,United States,269516554240,workday,ti|wd5|External,,seed,failed,
+59,Nestlé,NESN.SW,Switzerland,262851485106,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+60,L'Oréal,OR.PA,France,260572714953,smartrecruiters,loral,,high,ok,auto-detected
+61,Lam Research,LRCX,United States,258241101824,eightfold,,https://careers.lamresearch.com/careers,detected,unverified,detected from https://app.eightfold.ai
+62,Royal Bank Of Canada,RY,Canada,256534855680,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+63,Amgen,AMGN,United States,252470444032,workday,amgen|wd1|Careers,https://careers.amgen.com/en,detected,ok,detected from https://amgen.wd1.myworkdayjobs.com/en-US/Careers
+64,Netflix,NFLX,United States,250999177216,custom,,https://explore.jobs.netflix.net/careers?query={query},seed,unverified,
+65,Thermo Fisher Scientific,TMO,United States,250935590912,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+66,Toyota,TM,Japan,250916716544,workday,toyota|wd503|TMNA,https://careers.toyota.com/us/en,detected,ok,detected from https://toyota.wd503.myworkdayjobs.com/TMNA
+67,Arista Networks,ANET,United States,246969892864,smartrecruiters,aristanetworks,,high,ok,auto-detected
+68,Wells Fargo,WFC,United States,244710834176,workday,wf|wd1|WellsFargoJobs,,seed,ok,
+69,Goldman Sachs,GS,United States,244354564096,custom,,https://www.goldmansachs.com/careers,low,unverified,careers page guessed; no ATS fingerprint
+70,Linde,LIN,United Kingdom,240006692864,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+71,CrowdStrike,CRWD,United States,239757983744,workday,crowdstrike|wd5|crowdstrikecareers,,seed,ok,
+72,SAP,SAP,Germany,237212073984,successfactors,,https://careers.sap.com/,detected,unverified,detected from https://performancemanager5.successfactors.eu
+73,IBM,IBM,United States,233099870208,custom,,https://www.ibm.com/careers,low,unverified,careers page guessed; no ATS fingerprint
+74,Mitsubishi UFJ Financial,MUFG,Japan,230012059648,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+75,PetroChina,0857.HK,China,224516476425,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+76,Dell,DELL,United States,223834701824,workday,dell|wd1|External,,seed,failed,
+77,Walt Disney,DIS,United States,223393185792,custom,,https://www.disney.com/,low,unverified,careers page guessed; no ATS fingerprint
+78,Alibaba,BABA,China,220264939520,ashby,baba,,low,ok,auto-detected
+79,China Mobile,0941.HK,China,217170585641,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+80,Gilead Sciences,GILD,United States,216104189952,workday,gilead|wd1|gileadcareers,https://www.gilead.com/careers,detected,ok,detected from https://gilead.wd1.myworkdayjobs.com/gileadcareers
+81,Siemens,SIE.DE,Germany,214699259978,custom,,https://jobs.siemens.com/en_US/externaljobs,low,unverified,careers page guessed; no ATS fingerprint
+82,GE Vernova,GEV,United States,212681261056,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+83,LVMH,MC.PA,France,212181682059,smartrecruiters,lvmh,,high,ok,auto-detected
+84,American Express,AXP,United States,211153469440,eightfold,,https://www.americanexpress.com/en-us/careers/,detected,unverified,detected from https://aexp.eightfold.ai
+85,Amphenol,APH,United States,207257436160,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+86,MediaTek,2454.TW,Taiwan,201769259766,custom,,https://careers.mediatek.com/en,low,unverified,careers page guessed; no ATS fingerprint
+87,Reliance Industries,RELIANCE.NS,India,200316884488,icims,,https://careers.reliance.com/,detected,unverified,detected from https://www.icims.com
+88,KLA,KLAC,United States,199066599424,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+89,Citigroup,C,United States,197134843904,workday,citi|wd5|2,,seed,ok,
+90,Inditex,ITX.MC,Spain,195301569039,custom,,https://www.inditex.com/itxcomweb/us/en/home,low,unverified,careers page guessed; no ATS fingerprint
+91,Verizon,VZ,United States,194153709568,custom,,https://mycareer.verizon.com,low,unverified,careers page guessed; no ATS fingerprint
+92,Pepsico,PEP,United States,192515670016,greenhouse,pep,,high,ok,auto-detected
+93,Arm Holdings,ARM,United Kingdom,192182697984,icims,,https://careers.arm.com/,detected,unverified,detected from https://earlycareers-arm.icims.com
+94,TotalEnergies,TTE,France,192080510976,avature,,https://careers.totalenergies.com/en,detected,unverified,detected from https://totalenergies.avature.net
+95,McDonald,MCD,United States,191458230272,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+96,Commonwealth Bank,CBA.AX,Australia,190068506419,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+97,Allianz SE,ALV.DE,Germany,189211912408,phenom,,https://careers.allianz.com/global/en,detected,unverified,detected from phenompeople.com
+98,BHP Group,BHP,Australia,188221767680,successfactors,,https://careers.bhp.com/,detected,unverified,detected from https://performancemanager8.successfactors.com
+99,Toronto Dominion Bank,TD,Canada,188090859520,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+100,International Holding Company,IHC.AE,United Arab Emirates,186348755204,icims,,https://careers.international.com/,detected,unverified,detected from https://navistar.icims.com
+101,QUALCOMM,QCOM,United States,182360096768,workday,qualcomm|wd5|External,,seed,failed,
+102,Shopify,SHOP,Canada,181753380864,custom,,https://www.shopify.com/careers,low,unverified,careers page guessed; no ATS fingerprint
+103,Abbott Laboratories,ABT,United States,181715320832,workday,abbott|wd5|abbottcareers,https://www.jobs.abbott/us/en,detected,ok,detected from https://abbott.wd5.myworkdayjobs.com/abbottcareers
+104,BlackRock,BLK,United States,180257701888,custom,,https://careers.blackrock.com/,low,unverified,careers page guessed; no ATS fingerprint
+105,Union Pacific Corporation,UNP,United States,180206436352,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+106,Novo Nordisk,NVO,Denmark,179928219648,successfactors,,https://careers.novonordisk.com/,detected,unverified,detected from https://performancemanager.successfactors.eu
+107,T-Mobile US,TMUS,United States,179832717312,workday,tmobile|wd1|External,,seed,ok,
+108,Nextera Energy,NEE,United States,179665731584,successfactors,,https://jobs.nexteraenergy.com/,detected,unverified,detected from https://performancemanager8.successfactors.com
+109,Analog Devices,ADI,United States,178025529344,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+110,Welltower,WELL,United States,177639964672,custom,,http://welltower.com/careers/,low,unverified,careers page guessed; no ATS fingerprint
+111,Deere &amp; Company (John Deere),DE,United States,176348397568,eightfold,,https://jobs.deere.com/,detected,unverified,detected from https://johndeere.eightfold.ai
+112,Santander,SAN,Spain,170349625344,workday,santander|wd3|SantanderCareers,https://www.santander.com/en/careers,detected,ok,detected from https://santander.wd3.myworkdayjobs.com/en-US/SantanderCareers
+113,Iberdrola,IBE.MC,Spain,168784715933,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+114,CM Bank,3968.HK,China,168766403778,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+115,ConocoPhillips,COP,United States,165526913024,workday,conocophillips|wd1|External,https://careers.conocophillips.com/,detected,ok,detected from https://conocophillips.wd1.myworkdayjobs.com/External
+116,Airbus,AIR.PA,Netherlands,163281824760,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+117,China Shenhua Energy,601088.SS,China,162912014587,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+118,Fast Retailing,9983.T,Japan,161498690932,custom,,https://www.fastretailing.com/careers/ja/,low,unverified,careers page guessed; no ATS fingerprint
+119,Pfizer,PFE,United States,161334362112,workday,pfizer|wd1|PfizerCareers,,seed,ok,
+120,Charles Schwab,SCHW,United States,161329938432,greenhouse,charles,,high,ok,auto-detected
+121,Salesforce,CRM,United States,160328630272,workday,salesforce|wd12|External_Career_Site,,seed,ok,
+122,Danaher,DHR,United States,158456250368,phenom,,https://jobs.danaher.com/global/en,detected,unverified,detected from phenompeople.com
+123,Sony,SONY,Japan,157799972864,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+124,China Life Insurance,601628.SS,China,157578447362,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+125,Anheuser-Busch Inbev,BUD,Belgium,153060392960,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+126,AT&T,T,United States,153052676096,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+127,CATL,300750.SZ,China,153017514970,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+128,Ping An Insurance,601318.SS,China,152965590931,custom,,https://ping.com/en-us/careers,low,unverified,careers page guessed; no ATS fingerprint
+129,TJX Companies,TJX,United States,150602940416,phenom,,https://jobs.tjx.com/global/en,detected,unverified,detected from phenompeople.com
+130,Sumitomo Mitsui Financial Group,SMFG,Japan,149270708224,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+131,Blackstone Group,BX,United States,148834582528,workday,blackstone|wd1|Blackstone_Careers,https://www.blackstone.com/careers/careers-blackstone/,detected,ok,detected from https://blackstone.wd1.myworkdayjobs.com/en-US/Blackstone_Careers
+132,Recruit,6098.T,Japan,148651608479,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+133,Hitachi,6501.T,Japan,148120060643,workday,hitachi|wd1|hitachi,https://careers.hitachi.com/,detected,ok,detected from https://hitachi.wd1.myworkdayjobs.com/hitachi
+134,ABB,ABBN.SW,Switzerland,147476555761,phenom,,https://careers.abb/us/en,detected,unverified,detected from phenompeople.com
+135,Schneider Electric,SU.PA,France,146988103339,taleo,,https://schneiderjobs.com,detected,unverified,detected from http://schneider.taleo.net
+136,DBS Group,D05.SI,Singapore,146480056100,workday,dbs|wd3|DBS_Careers,https://www.dbs.com/careers/default.page,detected,ok,detected from https://dbs.wd3.myworkdayjobs.com/DBS_Careers
+137,Prosus,PRX.AS,Netherlands,146044557186,ashby,prosus,,low,ok,auto-detected
+138,Hermès,RMS.PA,France,145430314838,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+139,HDFC Bank,HDB,India,145165238272,custom,,https://www.hdfc.bank.in/careers,low,unverified,careers page guessed; no ATS fingerprint
+140,Intuitive Surgical,ISRG,United States,144266182656,smartrecruiters,intuitive,,high,ok,auto-detected
+141,Rolls-Royce Holdings,RR.L,United Kingdom,143028675715,custom,,https://www.rolls.com/careers,low,unverified,careers page guessed; no ATS fingerprint
+142,Chubb,CB,Switzerland,142582415360,oracle,fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com|CX_2001,https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001,detected,ok,detected from https://fa-ewgu-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/
+143,Deutsche Telekom,DTE.DE,Germany,142184313863,custom,,https://www.telekom.com/en,low,unverified,careers page guessed; no ATS fingerprint
+144,AppLovin,APP,United States,142087471104,greenhouse,applovin,,high,ok,auto-detected
+145,Bharti Airtel,BHARTIARTL.NS,India,141492245691,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+146,Unilever,UL,United Kingdom,139742740480,greenhouse,unilever,,high,ok,auto-detected
+147,Jio Platforms Limited,JPL.NS,India,139703657743,custom,,https://careers.jio.com/,low,unverified,careers page guessed; no ATS fingerprint
+148,UBS,UBS,Switzerland,138831167488,custom,,https://careers.ubs.com/,low,unverified,careers page guessed; no ATS fingerprint
+149,Lockheed Martin,LMT,United States,138612015104,workday,lockheedmartin|wd1|LMCareers,,seed,failed,
+150,Marvell Technology,MRVL,United States,138518953984,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+151,Boeing,BA,United States,137137414144,workday,boeing|wd1|EXTERNAL_CAREERS,,seed,ok,
+152,Eaton,ETN,Ireland,136598544384,eightfold,,https://eaton.eightfold.ai/careers,detected,unverified,detected from https://eaton.eightfold.ai
+153,Safran,SAF.PA,France,136476377902,custom,,https://www.safran.com/en-gb/careers,low,unverified,careers page guessed; no ATS fingerprint
+154,Seagate Technology,STX,Ireland,136118255616,custom,,https://www.seagate.com/careers,low,unverified,careers page guessed; no ATS fingerprint
+155,Uber,UBER,United States,135081771008,smartrecruiters,uber,,high,ok,auto-detected
+156,Accenture,ACN,Ireland,135024869376,workday,accenture|wd103|AccentureCareers,https://www.accenture.com/us-en/careers?country=US,detected,ok,detected from https://accenture.wd103.myworkdayjobs.com/AccentureCareers
+157,S&P Global,SPGI,United States,133296013312,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+158,Lowe's Companies,LOW,United States,133100208128,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+159,Air Liquide,AI.PA,France,132728557958,greenhouse,air,,high,ok,auto-detected
+160,Vertex Pharmaceuticals,VRTX,United States,132043685888,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+161,Banco Bilbao Vizcaya Argentaria,BBVA,Spain,131580461056,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+162,Foxconn Industrial Internet,601138.SS,China,130886052967,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+163,Progressive,PGR,United States,130791268352,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+164,ICICI Bank,IBN,India,130327584768,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+165,Sanofi,SNY,France,130073690112,custom,,https://jobs.sanofi.com/en,low,unverified,careers page guessed; no ATS fingerprint
+166,CNOOC,0883.HK,China,130014039281,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+167,Interactive Brokers,IBKR,United States,129696391168,custom,,https://www.interactivebrokers.com/en/general/about/careers-splash.php,low,unverified,careers page guessed; no ATS fingerprint
+168,Spotify,SPOT,Sweden,128811024384,lever,spotify,,low,ok,auto-detected
+169,British American Tobacco,BTI,United Kingdom,128418775040,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+170,Southern Copper,SCCO,United States,127140700160,custom,,https://southerncopper.com/careers/,low,unverified,careers page guessed; no ATS fingerprint
+171,UniCredit,UCG.MI,Italy,127019010835,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+172,Rio Tinto,RIO,United Kingdom,126663475200,custom,,https://wd3.myworkdaysite.com/en-US/recruiting/riotinto/RioTinto_Careers,low,unverified,careers page guessed; no ATS fingerprint
+173,PDD Holdings (Pinduoduo),PDD,China,126212562944,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+174,Advantest,6857.T,Japan,125986199596,custom,,https://www.advantest.com/ja/about/career-jp/,low,unverified,careers page guessed; no ATS fingerprint
+175,Altria Group,MO,United States,125872267264,custom,,https://careers.altria.com/,low,unverified,careers page guessed; no ATS fingerprint
+176,Western Digital,WDC,United States,125869940736,smartrecruiters,westerndigital,,high,ok,auto-detected
+177,Bristol-Myers Squibb,BMY,United States,125854367744,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+178,Starbucks,SBUX,United States,124823846912,eightfold,,https://careers.starbucks.com/,detected,unverified,detected from https://starbucks.eightfold.ai
+179,Prologis,PLD,United States,124421521408,workday,prologis|wd5|Prologis_External_Careers,https://www.prologis.com:443/about/careers,detected,ok,detected from https://prologis.wd5.myworkdayjobs.com/Prologis_External_Careers
+180,Compagnie Financière Richemont,CFR.SW,Switzerland,124369719907,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+181,Automatic Data Processing,ADP,United States,123188625408,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+182,Investor AB,INVE-B.ST,Sweden,123160921208,custom,,https://www.investorab.com/people,low,unverified,careers page guessed; no ATS fingerprint
+183,Mizuho Financial Group,MFG,Japan,122842079232,custom,,https://www.mizuho.com/error/notfound,low,unverified,careers page guessed; no ATS fingerprint
+184,Mitsubishi Corporation,8058.T,Japan,121634363582,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+185,Parker-Hannifin,PH,United States,121266659328,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+186,Tokyo Electron,8035.T,Japan,121110104905,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+187,McKesson,MCK,United States,120758435840,custom,,https://careers.mckesson.com/en,low,unverified,careers page guessed; no ATS fingerprint
+188,Stryker Corporation,SYK,United States,120138465280,workday,stryker|wd1|StrykerCareers,https://careers.stryker.com/,detected,ok,detected from https://stryker.wd1.myworkdayjobs.com/StrykerCareers
+189,Cloudflare,NET,United States,119996899328,greenhouse,cloudflare,,seed,ok,
+190,Medtronic,MDT,Ireland,118941917184,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+191,Bank of Communications,601328.SS,China,118211523910,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+192,Siemens Energy,ENR.F,Germany,117619209415,custom,,https://jobs.siemens.com/en_US/externaljobs,low,unverified,careers page guessed; no ATS fingerprint
+193,Zurich Insurance Group,ZURN.SW,Switzerland,115872455945,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+194,China Yangtze Power,600900.SS,China,114970610742,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+195,Keyence,6861.T,Japan,114663542196,successfactors,,https://careers.keyence.com/,detected,unverified,detected from https://performancemanager4.successfactors.com
+196,SoftBank Group Corp.,9984.T,Japan,114638884239,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+197,BP,BP,United Kingdom,114423341056,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+198,CME Group,CME,United States,114198806528,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+199,State Bank of India,SBIN.NS,India,113344277246,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+200,Booking Holdings (Booking.com),BKNG,United States,111845228544,icims,,https://careers.booking.com/,detected,unverified,detected from https://internal-workingatbooking.icims.com
+201,Newmont,NEM,United States,110507802624,phenom,,https://jobs.newmont.com/us/en,detected,unverified,detected from phenompeople.com
+202,BNP Paribas,BNP.PA,France,110469372867,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+203,Airbnb,ABNB,United States,110451015680,greenhouse,airbnb,,seed,ok,
+204,Marriott International,MAR,United States,110088282112,oracle,ejwl.fa.us2.oraclecloud.com|CX,https://careers.marriott.com/,detected,ok,detected from https://ejwl.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX
+205,Capital One,COF,United States,109960265728,workday,capitalone|wd12|Capital_One,,seed,ok,
+206,Southern Company,SO,United States,109539491840,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+207,Intesa Sanpaolo,ISP.MI,Italy,108849033911,successfactors,,https://jobs.intesasanpaolo.com/,detected,unverified,detected from https://performancemanager.successfactors.eu
+208,Petrobras,PBR,Brazil,108813123584,custom,,https://petrobras.com.br/en,low,unverified,careers page guessed; no ATS fingerprint
+209,Bank of Montreal,BMO,Canada,108251930624,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+210,Enbridge,ENB,Canada,107309817856,workday,enbridge|wd3|enbridge_careers,https://enbridge.wd3.myworkdayjobs.com/enbridge_careers,detected,ok,detected from https://enbridge.wd3.myworkdayjobs.com/enbridge_careers
+211,Fortinet,FTNT,United States,107179466752,oracle,edel.fa.us2.oraclecloud.com|CX_2001,https://www.fortinet.com/corporate/careers,detected,ok,detected from https://edel.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2001
+212,Snowflake,SNOW,United States,107166531584,ashby,snowflake,,low,ok,auto-detected
+213,Tokio Marine,8766.T,Japan,106935156914,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+214,Sandisk,SNDK,United States,106483662848,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+215,Midea,000333.SZ,China,106092210699,custom,,https://careers.midea.com/schoolOut,low,unverified,careers page guessed; no ATS fingerprint
+216,Enel,ENEL.MI,Italy,105954800244,custom,,https://jobs.enel.com/en_US/careers,low,unverified,careers page guessed; no ATS fingerprint
+217,BYD,002594.SZ,China,105276438819,greenhouse,byd,,high,ok,auto-detected
+218,Sinopec,600028.SS,China,104486722542,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+219,Postal Savings Bank of China,601658.SS,China,104339441890,custom,,https://www.postal.com/careers,low,unverified,careers page guessed; no ATS fingerprint
+220,Marathon Petroleum,MPC,United States,103423696896,custom,,https://www.conocophillips.com/marathonoil/,low,unverified,careers page guessed; no ATS fingerprint
+221,CVS Health,CVS,United States,103253565440,phenom,,https://jobs.cvshealth.com/us/en/home,detected,unverified,detected from phenompeople.com
+222,Tata Consultancy Services,TCS.NS,India,102690477282,custom,,https://www.tata.com/careers,low,unverified,careers page guessed; no ATS fingerprint
+223,Scotiabank,BNS,Canada,102418276352,custom,,https://jobs.scotiabank.com/,low,unverified,careers page guessed; no ATS fingerprint
+224,Corning,GLW,United States,101981274112,phenom,,https://careers.corning.com/us/en,detected,unverified,detected from phenompeople.com
+225,Duke Energy,DUK,United States,101619384320,custom,,https://www.duke.com/careers,low,unverified,careers page guessed; no ATS fingerprint
+226,Regeneron Pharmaceuticals,REGN,United States,101611659264,custom,,https://careers.regeneron.com/en/,low,unverified,careers page guessed; no ATS fingerprint
+227,BNY Mellon (Bank of New York Mellon),BNY,United States,101587484672,oracle,eofe.fa.us2.oraclecloud.com|BNY,https://www.bny.com/corporate/global/en/about-us/careers/work-with-us.html,detected,ok,detected from https://eofe.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/BNY
+228,AXA,CS.PA,France,101263783176,icims,,https://careers.axa.com/careers-home/,detected,unverified,detected from https://cookie-policy-scripts.icims.com
+229,Itōchū Shōji,8001.T,Japan,100895946001,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+230,Cambricon Technologies,688256.SS,China,100876765492,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+231,Marsh & McLennan Companies,MRSH,United States,100307378176,phenom,,https://careers.marsh.com/global/en,detected,unverified,detected from phenompeople.com
+232,GSK plc,GSK,United Kingdom,100048207872,phenom,,https://jobs.gsk.com/us/en,detected,unverified,detected from phenompeople.com
+233,Equinix,EQIX,United States,99856449536,custom,,https://careers.equinix.com/,low,unverified,careers page guessed; no ATS fingerprint
+234,Intercontinental Exchange,ICE,United States,99638870016,custom,,https://www.ice.com/index,low,unverified,careers page guessed; no ATS fingerprint
+235,General Dynamics,GD,United States,99280191488,custom,,https://www.gd.com/careers/,low,unverified,careers page guessed; no ATS fingerprint
+236,Zijin Mining,601899.SS,China,98924102429,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+237,3M,MMM,United States,98612666368,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+238,Quanta Services,PWR,United States,98559426560,icims,,https://www.quantaservices.com/careers,detected,unverified,detected from https://allcareers-quanta.icims.com
+239,Al Rajhi Bank,1120.SR,Saudi Arabia,98401273174,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+240,United Parcel Service,UPS,United States,98046697472,phenom,,https://careers.united.com/us/en,detected,unverified,detected from phenompeople.com
+241,Phillips 66,PSX,United States,97754079232,successfactors,,https://careers.phillips66.com/,detected,unverified,detected from https://performancemanager4.successfactors.com
+242,Valero Energy,VLO,United States,97722490880,taleo,,https://www.valero.com/careers,detected,unverified,detected from https://valero.taleo.net
+243,HCA Healthcare,HCA,United States,97676042240,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+244,AIA,1299.HK,Hong Kong,97603213273,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+245,Foxconn (Hon Hai Precision Industry),2317.TW,Taiwan,97136347344,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+246,Moderna,MRNA,United States,96704405504,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+247,Canadian Natural Resources,CNQ,Canada,96384778240,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+248,Waste Management,WM,United States,96277356544,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+249,CSX Corporation,CSX,United States,95976529920,oracle,fa-eowa-saasfaprod1.fa.ocs.oraclecloud.com|CSXCareers,https://www.csx.com/index.cfm/working-at-csx/,detected,ok,detected from https://fa-eowa-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/
+250,Equinor,EQNR,Norway,95376531456,workday,equinor|wd3|EQNR,https://www.equinor.com/careers,detected,ok,detected from https://equinor.wd3.myworkdayjobs.com/EQNR
+251,KIOXIA Holdings Corporation,285A.T,Japan,94203742576,smartrecruiters,kioxia,,high,ok,auto-detected
+252,ServiceNow,NOW,United States,93921107968,smartrecruiters,ServiceNow,,seed,ok,
+253,CIBC (Canadian Imperial Bank of Commerce),CM,Canada,93553664000,workday,cibc|wd3|search,https://www.cibc.com/en/about-cibc/careers.html,detected,ok,detected from https://cibc.wd3.myworkdayjobs.com/search
+254,OCBC Bank,O39.SI,Singapore,93453858805,taleo,,https://www.ocbc.com/group/careers/,detected,unverified,detected from https://ocbc.taleo.net
+255,Emerson,EMR,United States,93185196032,oracle,hdjq.fa.us2.oraclecloud.com|CX_1,https://www.emerson.com/en/corporate/careers,detected,ok,detected from https://hdjq.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1
+256,Brookfield Corporation,BN,Canada,93066313728,custom,,https://www.brookfield.com/careers/life-at-brookfield,low,unverified,careers page guessed; no ATS fingerprint
+257,Waters Corporation,WAT,United States,92820922368,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+258,Delta Electronics,2308.TW,Taiwan,91898876092,smartrecruiters,deltaelectronics,,high,ok,auto-detected
+259,Trane Technologies,TT,Ireland,91199463424,phenom,,https://careers.tranetechnologies.com/global/en/home,detected,unverified,detected from phenompeople.com
+260,Motorola Solutions,MSI,United States,90698891264,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+261,U.S. Bancorp,USB,United States,90578673664,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+262,Comcast,CMCSA,United States,90071269376,workday,comcast|wd5|Comcast_Careers,,seed,failed,
+263,Howmet Aerospace,HWM,United States,89684369408,oracle,fa-exty-saasfaprod1.fa.ocs.oraclecloud.com|CX_1,https://www.howmet.com/joinus/,detected,ok,detected from https://fa-exty-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/
+264,Constellation Energy,CEG,United States,89150341120,icims,,https://jobs.constellationenergy.com/careers-home,detected,unverified,detected from https://www.icims.com
+265,Cintas,CTAS,United States,88901148672,successfactors,,https://careers.cintas.com/,detected,unverified,detected from https://performancemanager4.successfactors.com
+266,KKR & Co.,KKR,United States,88522670080,custom,,https://www.kkr.com/careers,low,unverified,careers page guessed; no ATS fingerprint
+267,Royal Caribbean Group,RCL,United States,88401821696,custom,,https://careers.royalcaribbeangroup.com/,low,unverified,careers page guessed; no ATS fingerprint
+268,Williams Companies,WMB,United States,88264294400,workday,williams|wd5|External,https://www.williams.com/careers/,detected,ok,detected from https://williams.wd5.myworkdayjobs.com/External
+269,Simon Property Group,SPG,United States,87910776832,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+270,Brookfield Asset Management,BAM,Canada,87100334080,custom,,https://www.brookfield.com/,low,unverified,careers page guessed; no ATS fingerprint
+271,Zhongji Innolight,300308.SZ,China,87000418037,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+272,Adobe,ADBE,United States,86955065344,workday,adobe|wd5|external_experienced,,seed,ok,
+273,CaixaBank,CABK.MC,Spain,86950170417,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+274,Ecolab,ECL,United States,86403710976,phenom,,https://jobs.ecolab.com/global/en,detected,unverified,detected from phenompeople.com
+275,PNC Financial Services,PNC,United States,86305169408,phenom,,https://careers.pnc.com/global/en,detected,unverified,detected from phenompeople.com
+276,Sherwin-Williams,SHW,United States,86192578560,oracle,ejhp.fa.us6.oraclecloud.com|CX_2,https://careers.sherwin-williams.com/us/en/home.html,detected,ok,detected from https://ejhp.fa.us6.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2
+277,Agnico Eagle Mines,AEM,Canada,85980815360,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+278,Johnson Controls,JCI,Ireland,85963612160,workday,jci|wd5|JCI,https://jobs.johnsoncontrols.com/,detected,ok,detected from https://jci.wd5.myworkdayjobs.com/en-US/JCI
+279,Cadence Design Systems,CDNS,United States,85748924416,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+280,ING,ING,Netherlands,85669486592,custom,,https://careers.ing.com/en,low,unverified,careers page guessed; no ATS fingerprint
+281,NTT (Nippon Telegraph &amp; Telephone),9432.T,Japan,84584211959,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+282,American Tower,AMT,United States,84418879488,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+283,Dior,CDI.PA,France,84294842635,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+284,Mondelez International,MDLZ,United States,84293443584,custom,,https://www.mondelezinternational.com:443/careers/,low,unverified,careers page guessed; no ATS fingerprint
+285,Mitsui Bussan,8031.T,Japan,84260059579,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+286,Xiaomi,XIACF,China,83593854976,smartrecruiters,xiaomi,,high,ok,auto-detected
+287,Synopsys,SNPS,United States,83427090432,avature,,https://careers.synopsys.com/,detected,unverified,detected from https://synopsys.avature.net
+288,EssilorLuxottica,EL.PA,France,83227915424,smartrecruiters,essilorluxottica,,high,ok,auto-detected
+289,Itaú Unibanco,ITUB,Brazil,83069698048,custom,,https://ita.com/our-company/careers/,low,unverified,careers page guessed; no ATS fingerprint
+290,Hilton Worldwide,HLT,United States,82892890112,oracle,efet.fa.us2.oraclecloud.com|CX_1,https://jobs.hilton.com/,detected,ok,detected from https://efet.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1
+291,Monster Beverage,MNST,United States,82881052672,custom,,https://careers.monster.com:443/en,low,unverified,careers page guessed; no ATS fingerprint
+292,Moody's,MCO,United States,82720448512,successfactors,,https://careers.moodys.com/en,detected,unverified,detected from https://career8.successfactors.com
+293,Westpac Banking,WBC.AX,Australia,82496043375,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+294,CPKC (Canadian Pacific Kansas City),CP,Canada,82442485760,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+295,The Travelers Companies,TRV,United States,81859674112,custom,,https://careers.travelers.com/,low,unverified,careers page guessed; no ATS fingerprint
+296,National Grid,NGG,United Kingdom,81808842752,greenhouse,national,,high,ok,auto-detected
+297,Elevance Health,ELV,United States,81580539904,workday,elevancehealth|wd1|ANT,https://careers.elevancehealth.com/,detected,ok,detected from https://elevancehealth.wd1.myworkdayjobs.com/ANT
+298,TAQA,TAQA.AE,United Arab Emirates,81434161761,custom,,https://jobs.taqa.com/vacancies/,low,unverified,careers page guessed; no ATS fingerprint
+299,Illinois Tool Works,ITW,United States,81170358272,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+300,Carvana,CVNA,United States,80736641024,greenhouse,carvana,,high,ok,auto-detected
+301,Enterprise Products,EPD,United States,80689373184,taleo,,https://www.enterpriseproducts.com/careers/,detected,unverified,detected from https://epco.taleo.net
+302,Munich RE (Münchener Rück),MUV2.DE,Germany,80604374702,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+303,Grupo México,GMBXF,Mexico,80129318912,custom,,https://www.grupomxico.com/careers,low,unverified,careers page guessed; no ATS fingerprint
+304,Atlas Copco,ATCO-B.ST,Sweden,80020897554,custom,,http://www.atlascopcogroup.com/en/careers,low,unverified,careers page guessed; no ATS fingerprint
+305,SK Square,402340.KS,South Korea,79950367010,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+306,EOG Resources,EOG,United States,79239946240,custom,,https://careers.eogresources.com/process_jobsearch.asp,low,unverified,careers page guessed; no ATS fingerprint
+307,ANZ Bank,ANZ.AX,Australia,79119921177,successfactors,,https://careers.anz.com/,detected,unverified,detected from https://performancemanager10.successfactors.com
+308,Northrop Grumman,NOC,United States,78942396416,workday,ngc|wd1|Northrop_Grumman_External_Site,,seed,ok,
+309,CITIC Bank,601998.SS,China,78790499371,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+310,MercadoLibre,MELI,Argentina,78631755776,custom,,https://careers-meli.mercadolibre.com/es,low,unverified,careers page guessed; no ATS fingerprint
+311,Vertiv Holdings,VRT,United States,78232723456,oracle,egup.fa.us2.oraclecloud.com|CX,https://www.vertiv.com/en-us/about/career-center/?utm_source=careers+launch&utm_campaign=careers&utm_medium=print,detected,ok,detected from https://egup.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX
+312,ASE Group,ASX,Taiwan,77861126144,custom,,https://www.asx.com.au/,low,unverified,careers page guessed; no ATS fingerprint
+313,Target,TGT,United States,77758464000,workday,target|wd5|targetcareers,,seed,ok,
+314,Warner Bros. Discovery,WBD,United States,77595885568,phenom,,https://careers.wbd.com:443/global/en,detected,unverified,detected from phenompeople.com
+315,Canadian National Railway,CNI,Canada,77457252352,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+316,Colgate-Palmolive,CL,United States,77290127360,successfactors,,https://jobs.colgate.com/,detected,unverified,detected from https://performancemanager4.successfactors.com
+317,ENI,E,Italy,77162840064,custom,,https://www.eni.com/en-IT/careers/job-opportunities/employee-value-proposition.html,low,unverified,careers page guessed; no ATS fingerprint
+318,National Australia Bank,NAB.AX,Australia,76965943469,greenhouse,national,,high,ok,auto-detected
+319,Suncor Energy,SU,Canada,76861480960,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+320,Sberbank,SBER.ME,Russia,76813346152,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+321,FedEx,FDX,United States,75704942592,custom,,https://careers.fedex.com/,low,unverified,careers page guessed; no ATS fingerprint
+322,Republic Services,RSG,United States,75299307520,phenom,,https://jobs.republicservices.com/us/en,detected,unverified,detected from phenompeople.com
+323,WuXi AppTec,2359.HK,China,75234288111,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+324,ADNOC Gas,ADNOCGAS.AE,United Arab Emirates,75234198366,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+325,Freeport-McMoRan,FCX,United States,75226521600,smartrecruiters,freeport-mcmoran,,high,ok,auto-detected
+326,Norfolk Southern,NSC,United States,74498621440,successfactors,,https://www.norfolksouthern.com/careers,detected,unverified,detected from https://career8.successfactors.com
+327,O'Reilly Automotive,ORLY,United States,74438139904,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+328,Bajaj Finance,BAJFINANCE.NS,India,74420180636,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+329,Honeywell,HON,United States,74268246016,oracle,ibqbjb.fa.ocs.oraclecloud.com|Honeywell,https://www.honeywell.com/us/en/careers,detected,failed,detected from https://ibqbjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Honeywe
+330,BAE Systems,BA.L,United Kingdom,74170834871,phenom,,https://jobs.baesystems.com/global/en,detected,unverified,detected from phenompeople.com
+331,Chugai Pharmaceutical,4519.T,Japan,74099018842,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+332,DoorDash,DASH,United States,74028777472,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+333,Glencore,GLCNF,Switzerland,73409298432,custom,,https://www.glencore.com/en/careers,low,unverified,careers page guessed; no ATS fingerprint
+334,America Movil,AMX,Mexico,73380651008,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+335,Kinder Morgan,KMI,United States,73280700416,icims,,https://careers.kindermorgan.com/careers-home/,detected,unverified,detected from https://www.icims.com
+336,SLB (Schlumberger),SLB,United States,73233211392,custom,,https://careers.slb.com/,low,unverified,careers page guessed; no ATS fingerprint
+337,Merck KGaA,MRK.DE,Germany,72683450472,workday,msd|wd5|SearchJobs,https://jobs.merck.com/us/en,detected,ok,detected from https://msd.wd5.myworkdayjobs.com/SearchJobs
+338,Apollo Global Management,APO,United States,72499216384,workday,athene|wd5|Apollo_Careers,https://www.apollo.com/careers,detected,ok,detected from https://athene.wd5.myworkdayjobs.com/Apollo_Careers
+339,Generali,G.MI,Italy,72417088079,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+340,General Motors,GM,United States,72334360576,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+341,Aon,AON,United Kingdom,72238456832,icims,,https://jobs.aon.com/,detected,unverified,detected from https://cookie-policy-scripts.icims.com
+342,Arthur J. Gallagher & Co.,AJG,United States,72180826112,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+343,Intuit,INTU,United States,71994318848,custom,,https://www.intuit.com/careers/,low,unverified,careers page guessed; no ATS fingerprint
+344,DHL Group (Deutsche Post),DHL.DE,Germany,71644028725,phenom,,https://careers.dhl.com/amer/en,detected,unverified,detected from phenompeople.com
+345,Barclays,BCS,United Kingdom,71476232192,custom,,https://home.barclays/careers/,low,unverified,careers page guessed; no ATS fingerprint
+346,Takeda Pharmaceutical,TAK,Japan,71134396416,avature,,https://jobs.takeda.com/,detected,unverified,detected from https://takeda.avature.net
+347,The Cigna Group,CI,United States,70472441856,workday,cigna|wd5|cignacareers,https://jobs.thecignagroup.com/us/en,detected,ok,detected from https://cigna.wd5.myworkdayjobs.com/cignacareers
+348,Lloyds Banking Group,LYG,United Kingdom,70435373056,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+349,ENGIE,ENGI.PA,France,70396068374,successfactors,,https://jobs.engie.com/,detected,unverified,detected from https://rmkcdn.successfactors.com
+350,Air Products and Chemicals,APD,United States,70395609088,greenhouse,air,,high,ok,auto-detected
+351,Vinci,DG.PA,France,69965131613,ashby,vinci,,low,ok,auto-detected
+352,SoftBank Corp.,9434.T,Japan,69927436275,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+353,Monolithic Power Systems,MPWR,United States,69707759616,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+354,Manulife Financial,MFC,Canada,69704441856,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+355,American Electric Power,AEP,United States,69647638528,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+356,United Rentals,URI,United States,69640060928,workday,ur|wd1|URcareers,https://jobs.unitedrentals.com/,detected,ok,detected from https://ur.wd1.myworkdayjobs.com/en-US/URcareers
+357,Ferrari,RACE,Italy,69482004480,successfactors,,https://jobs.ferrari.com/,detected,unverified,detected from https://rmkcdn.successfactors.com
+358,RELX,RELX,United Kingdom,69058420736,custom,,https://www.relx.com/careers,low,unverified,careers page guessed; no ATS fingerprint
+359,Japan Post Bank,7182.T,Japan,68768531857,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+360,Ross Stores,ROST,United States,68533276672,successfactors,,https://careers.rossstores.com/,detected,unverified,detected from https://performancemanager8.successfactors.com
+361,Shin-Etsu Chemical,4063.T,Japan,68507471769,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+362,Vingroup Company,VIC.VN,Vietnam,68393361489,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+363,TC Energy,TRP,Canada,67954458624,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+364,NXP Semiconductors,NXPI,Netherlands,67876614144,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+365,Bloom Energy,BE,United States,67631472640,smartrecruiters,bloom,,high,ok,auto-detected
+366,NetEase,NTES,China,67578171392,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+367,W. W. Grainger,GWW,United States,67557494784,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+368,Energy Transfer LP,ET,United States,67128483840,custom,,https://www.energytransfer.com/careers,low,unverified,careers page guessed; no ATS fingerprint
+369,First Abu Dhabi Bank,FAB.AE,United Arab Emirates,67081021856,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+370,Datadog,DDOG,United States,66950828032,greenhouse,datadog,,seed,ok,
+371,Nongfu Spring,9633.HK,China,66693000031,custom,,https://www.nongfu.com/careers,low,unverified,careers page guessed; no ATS fingerprint
+372,Robinhood,HOOD,United States,66537299968,greenhouse,robinhood,,seed,ok,
+373,Japan Tobacco,2914.T,Japan,66412060492,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+374,Kimberly-Clark,KMB,United States,66080559104,smartrecruiters,kimberlyclark,,high,ok,auto-detected
+375,CSL,CSL.AX,Australia,65680939050,custom,,https://jobs.csl.com/en/jobs,low,unverified,careers page guessed; no ATS fingerprint
+376,Delta Electronics (Thailand),DELTA.BK,Thailand,65641989476,avature,,https://www.delta.com/us/en/careers/overview,detected,unverified,detected from https://delta.avature.net
+377,Cheniere Energy,LNG,United States,65625014272,oracle,hcgi.fa.us2.oraclecloud.com|CX_2,https://www.cheniere.com/careers,detected,ok,detected from https://hcgi.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_2
+378,Cencora,COR,United States,65481125888,smartrecruiters,cencora,,high,ok,auto-detected
+379,London Stock Exchange,LSEG.L,United Kingdom,65437536417,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+380,Volvo Group,VOLV-A.ST,Sweden,65419262514,custom,,https://www.volvo.com/en/,low,unverified,careers page guessed; no ATS fingerprint
+381,Digital Realty,DLR,United States,65306005504,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+382,TransDigm Group,TDG,United States,65180262400,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+383,Allstate,ALL,United States,64808263680,workday,allstate|wd5|allstate_careers,https://www.allstatecorporation.com/careers.aspx,detected,ok,detected from https://allstate.wd5.myworkdayjobs.com/allstate_careers
+384,Targa Resources,TRGP,United States,64577376256,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+385,Nan Ya Plastics,1303.TW,Taiwan,64305914141,custom,,https://nan.com/careers,low,unverified,careers page guessed; no ATS fingerprint
+386,Boston Scientific,BSX,United States,64240656384,eightfold,,https://jobs.bostonscientific.com/,detected,unverified,detected from https://bostonscientific.eightfold.ai
+387,Infineon,IFX.DE,Germany,64128258220,eightfold,,https://jobs.infineon.com/careers,detected,unverified,detected from https://infineon.eightfold.ai
+388,Emirates NBD Bank PJSC,EMIRATESNBD.AE,United Arab Emirates,63981228080,avature,,https://www.emiratesgroupcareers.com/,detected,unverified,detected from https://emiratesjobs.avature.net
+389,KDDI,9433.T,Japan,63754125717,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+390,Cement Roadstone Holding,CRH,Ireland,63722450944,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+391,MetLife,MET,United States,63478939648,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+392,TE Connectivity,TEL,Switzerland,63391154176,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+393,Nintendo,7974.T,Japan,63330274162,greenhouse,nintendo,,high,ok,auto-detected
+394,Bank of China (Hong Kong),2388.HK,Hong Kong,62913785674,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+395,Industrial Bank,601166.SS,China,62825664785,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+396,National Stock Exchange of India,NSE.BO,India,62681803425,greenhouse,national,,high,ok,auto-detected
+397,Deutsche Bank,DB,Germany,62566600704,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+398,Nu Holdings,NU,Brazil,62441283584,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+399,Cummins,CMI,United States,62341849088,oracle,fa-espx-saasfaprod1.fa.ocs.oraclecloud.com|CX_1,https://cummins.jobs/,detected,ok,detected from https://fa-espx-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/
+400,Murata Manufacturing (Murata Seisakusho),6981.T,Japan,62266961432,successfactors,,https://jobs.murata.com/,detected,unverified,detected from https://performancemanager8.successfactors.com
+401,Argenx,ARGX,Netherlands,62208471040,workday,argenx|wd3|External_Careers,https://argenx.com/join-us,detected,ok,detected from https://argenx.wd3.myworkdayjobs.com/en-US/External_Careers
+402,UCB,UCB.VI,Belgium,62069442979,phenom,,https://careers.ucb.com/global/en,detected,unverified,detected from phenompeople.com
+403,Deutsche Börse,DB1.DE,Germany,61919386868,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+404,Mitsubishi Electric,6503.T,Japan,61726233690,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+405,NAURA Technology Group,002371.SZ,China,61722010503,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+406,Aflac,AFL,United States,61682446336,successfactors,,https://careers.aflac.com/,detected,unverified,detected from https://performancemanager4.successfactors.com
+407,Nasdaq,NDAQ,United States,61628616704,greenhouse,nasdaq,,high,ok,auto-detected
+408,Fastenal,FAST,United States,61501095936,custom,,https://careers.fastenal.com/,low,unverified,careers page guessed; no ATS fingerprint
+409,Hewlett Packard Enterprise,HPE,United States,61490098176,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+410,Larsen &amp; Toubro,LT.NS,India,61473849286,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+411,Public Storage,PSA,United States,61379944448,smartrecruiters,publicstorage,,high,ok,auto-detected
+412,Cardinal Health,CAH,United States,61328642048,custom,,https://jobs.cardinalhealth.com/,low,unverified,careers page guessed; no ATS fingerprint
+413,CITIC Securities,600030.SS,China,60873784867,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+414,NatWest Group,NWG,United Kingdom,60858757120,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+415,Mitsubishi Heavy Industries,7011.T,Japan,60581503360,custom,,https://www.mitsubishiheavyindustries.com/careers,low,unverified,careers page guessed; no ATS fingerprint
+416,Dominion Energy,D,United States,60412993536,successfactors,,https://careers.dominionenergy.com/,detected,unverified,detected from https://performancemanager8.successfactors.com
+417,Nucor,NUE,United States,60363771904,successfactors,,https://jobs.nucor.com/,detected,unverified,detected from https://performancemanager4.successfactors.com
+418,Macquarie Group Limited,MQG.AX,Australia,60317841199,custom,,https://recruitment.macquarie.com/en_US/careers,low,unverified,careers page guessed; no ATS fingerprint
+419,Nordea Bank,NDA-FI.HE,Finland,60274800376,successfactors,,https://careers.nordea.com/,detected,unverified,detected from https://performancemanager5.successfactors.eu
+420,Compass Group,CPG.L,United Kingdom,60242362368,custom,,https://www.compass.com/careers/,low,unverified,careers page guessed; no ATS fingerprint
+421,Edwards Lifesciences,EW,United States,59894874112,workday,edwards|wd5|edwardscareers,https://edwards.wd5.myworkdayjobs.com/edwardscareers,detected,ok,detected from https://edwards.wd5.myworkdayjobs.com/edwardscareers
+422,Hong Kong Exchanges & Clearing,0388.HK,Hong Kong,59668675396,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+423,Great-West Lifeco,GWO.TO,Canada,59475001923,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+424,Wesfarmers,WES.AX,Australia,59443821399,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+425,Ma'aden,1211.SR,Saudi Arabia,59007916451,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+426,Wheaton Precious Metals,WPM,Canada,58862891008,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+427,Barrick Gold,B,Canada,58581929984,custom,,https://www.barrick.com/careers/,low,unverified,careers page guessed; no ATS fingerprint
+428,Paccar,PCAR,United States,58355220480,successfactors,,https://jobs.paccar.com/,detected,unverified,detected from https://performancemanager5.successfactors.eu
+429,Fubon Financial,2881.TW,Taiwan,58308298562,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+430,Imperial Oil,IMO,Canada,58298179584,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+431,The Saudi National Bank,1180.SR,Saudi Arabia,58258831943,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+432,Luxshare Precision,002475.SZ,China,58250394423,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+433,SMIC,0981.HK,China,58226776243,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+434,Bayer,BAYN.DE,Germany,57986826333,workday,bayer|wd103|Bayer_External_Career_Site,https://jobs.bayer.com/,detected,ok,detected from https://bayer.wd103.myworkdayjobs.com/Bayer_External_Career_Site
+435,Becton Dickinson,BDX,United States,57967214592,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+436,MPLX,MPLX,United States,57803321344,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+437,Emirates Telecom (Etisalat Group),EAND.AE,United Arab Emirates,57684726259,avature,,https://www.emiratesgroupcareers.com/,detected,unverified,detected from https://emiratesjobs.avature.net
+438,LG Energy Solution,373220.KS,South Korea,56877447182,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+439,Oneok,OKE,United States,56872931328,workday,oneok|wd1|ONEOK,https://www.oneok.com/careers,detected,ok,detected from https://oneok.wd1.myworkdayjobs.com/ONEOK
+440,Truist Financial Corporation,TFC,United States,56502738944,phenom,,https://careers.truist.com/us/en,detected,unverified,detected from phenompeople.com
+441,Garmin,GRMN,Switzerland,56502116352,custom,,https://www.garmin.com/en-US/careers/,low,unverified,careers page guessed; no ATS fingerprint
+442,Loblaw Companies,L.TO,Canada,56443952819,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+443,Realty Income,O,United States,56123998208,workday,realtyincome|wd108|realty_income_careers,https://www.realtyincome.com/careers,detected,ok,detected from https://realtyincome.wd108.myworkdayjobs.com/realty_income_careers
+444,IDEXX Laboratories,IDXX,United States,56002457600,phenom,,https://careers.idexx.com/us/en,detected,unverified,detected from phenompeople.com
+445,Occidental Petroleum,OXY,United States,55954108416,custom,,https://www.startupdomains.com,low,unverified,careers page guessed; no ATS fingerprint
+446,Lonza,LONN.SW,Switzerland,55946663406,smartrecruiters,lonza,,high,ok,auto-detected
+447,Kotak Mahindra Bank,KOTAKBANK.NS,India,55902763396,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+448,Ametek,AME,United States,55772430336,successfactors,,https://jobs.ametek.com/,detected,unverified,detected from https://performancemanager4.successfactors.com
+449,Diageo,DEO,United Kingdom,55739912192,workday,diageo|wd3|Diageo_Careers,https://www.diageo.com/en/careers,detected,ok,detected from https://diageo.wd3.myworkdayjobs.com/en-US/Diageo_Careers
+450,Standard Chartered,STAN.L,United Kingdom,55560185207,successfactors,,https://jobs.standardchartered.com/,detected,unverified,detected from https://performancemanager.successfactors.eu
+451,Hyundai,005380.KS,South Korea,55449752686,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+452,Hindustan Unilever,HINDUNILVR.NS,India,55278526782,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+453,Saudi Telecom Company,7010.SR,Saudi Arabia,54612879008,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+454,Delta Air Lines,DAL,United States,54540939264,avature,,https://www.delta.com/us/en/careers/overview,detected,unverified,detected from https://delta.avature.net
+455,Alimentation Couche-Tard,ATD.TO,Canada,54292749467,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+456,Swiss Re,SREN.SW,Switzerland,54252217712,successfactors,,https://careers.swissre.com/,detected,unverified,detected from https://performancemanager.successfactors.eu
+457,Honeywell Aerospace,HONA,United States,54082461696,oracle,icfcjb.fa.ocs.oraclecloud.com|Aerospace,https://www.honeywellaerospace.com/us/en/company/careers,detected,ok,detected from https://icfcjb.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/Aerospa
+458,E.ON,EOAN.DE,Germany,53763589107,ashby,eon,,low,ok,auto-detected
+459,Thales,HO.PA,France,53536272903,smartrecruiters,thales,,high,ok,auto-detected
+460,National Bank of Canada,NA.TO,Canada,52958255532,greenhouse,national,,high,ok,auto-detected
+461,Lumentum,LITE,United States,52771360768,workday,lumentum|wd5|LITE,https://www.lumentum.com/careers,detected,ok,detected from https://lumentum.wd5.myworkdayjobs.com/LITE
+462,Coherent Corp.,COHR,United States,52585992192,custom,,https://www.coherent.com/company/careers,low,unverified,careers page guessed; no ATS fingerprint
+463,Siemens Healthineers,SHL.DE,Germany,52554563676,custom,,https://jobs.siemens.com/en_US/externaljobs,low,unverified,careers page guessed; no ATS fingerprint
+464,Nike,NKE,United States,52349706240,workday,nike|wd1|nke,https://careers.nike.com/,detected,ok,detected from https://nike.wd1.myworkdayjobs.com/nke
+465,Diamondback Energy,FANG,United States,52293722112,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+466,Singtel,Z74.SI,Singapore,52247333889,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+467,Infosys,INFY,India,52209352704,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+468,Sempra,SRE,United States,52152958976,custom,,https://www.sempra.com/careers,low,unverified,careers page guessed; no ATS fingerprint
+469,Entergy,ETR,United States,52121382912,custom,,https://jobs.entergy.com/,low,unverified,careers page guessed; no ATS fingerprint
+470,Meituan,3690.HK,China,52088594888,custom,,https://careers.meituan.com/web/home,low,unverified,careers page guessed; no ATS fingerprint
+471,Xcel Energy,XEL,United States,52078481408,workday,xcelenergy|wd1|External,https://jobs.xcelenergy.com/,detected,ok,detected from https://xcelenergy.wd1.myworkdayjobs.com/External
+472,Galderma Group,GALD.SW,Switzerland,52054178847,workday,galderma|wd3|External,https://www.galderma.com/careers,detected,ok,detected from https://galderma.wd3.myworkdayjobs.com/External
+473,Medline,MDLN,United States,51919740928,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+474,AutoZone,AZO,United States,51886628864,custom,,https://careers.autozone.com/hcmUI/CandidateExperience/en/sites/CX_1,low,unverified,careers page guessed; no ATS fingerprint
+475,Corteva,CTVA,United States,51807772672,eightfold,,https://careers.corteva.com/,detected,unverified,detected from https://corteva.eightfold.ai
+476,Heineken,HEIA.AS,Netherlands,51489714952,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+477,Autodesk,ADSK,United States,51469598720,eightfold,,https://jobs.autodesk.com/careers,detected,unverified,detected from https://app.eightfold.ai
+478,Cenovus Energy,CVE,Canada,51445428224,custom,,https://www.cenovus.com/careers,low,unverified,careers page guessed; no ATS fingerprint
+479,Crédit Agricole,ACA.PA,France,51413554188,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+480,DSV,DSV.VI,Denmark,51384012357,successfactors,,https://jobs.dsv.com/,detected,unverified,detected from https://performancemanager.successfactors.eu
+481,Shanghai Pudong Development Bank,600000.SS,China,51364523995,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+482,China Telecom,0728.HK,China,51311091025,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+483,Société Générale,GLE.PA,France,51287500823,greenhouse,soci,,high,ok,auto-detected
+484,Keysight,KEYS,United States,51000582144,icims,,https://careers.keysight.com/external,detected,unverified,detected from https://www.icims.com
+485,Agilent Technologies,A,United States,50910461952,workday,agilent|wd5|Agilent_Student_Careers,https://careers.agilent.com/,detected,ok,detected from https://agilent.wd5.myworkdayjobs.com/Agilent_Student_Careers
+486,Brookfield Infrastructure Partners,BIP,Bermuda,50867023872,custom,,https://www.brookfield.com/careers/life-at-brookfield,low,unverified,careers page guessed; no ATS fingerprint
+487,Devon Energy,DVN,United States,50848354304,custom,,https://www.devonenergy.com/careers,low,unverified,careers page guessed; no ATS fingerprint
+488,Coca-Cola European Partners,CCEP,United Kingdom,50834956288,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+489,Swire Pacific,0019.HK,Hong Kong,50545025530,custom,,https://careers.swire.com/en,low,unverified,careers page guessed; no ATS fingerprint
+490,Hoya,7741.T,Japan,50540023071,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+491,Wabtec,WAB,United States,50221576192,smartrecruiters,wabtec,,high,ok,auto-detected
+492,Ferguson Enterprises,FERG,United Kingdom,50216960000,workday,ferguson|wd1|Ferguson_Experienced,https://www.ferguson.com/content/corporate-information/careers/,detected,ok,detected from https://ferguson.wd1.myworkdayjobs.com/Ferguson_Experienced
+493,RWE,RWE.DE,Germany,50021430482,successfactors,,https://jobs.rwe.com/,detected,unverified,detected from https://performancemanager5.successfactors.eu
+494,Holcim Group,HOLN.SW,Switzerland,49846396701,custom,,https://www.holcim.com/careers,low,unverified,careers page guessed; no ATS fingerprint
+495,L3Harris Technologies,LHX,United States,49808695296,custom,,https://careers.l3harris.com/en,low,unverified,careers page guessed; no ATS fingerprint
+496,Lukoil,LKOH.ME,Russia,49760214805,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+497,Vivmark Residential,VMRK,United States,49738190848,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+498,Sun Pharmaceutical,SUNPHARMA.NS,India,49636583499,unknown,,,none,needs-manual,run `python main.py detect` or set ats_platform/ats_id/careers_url by hand
+499,PayPal,PYPL,United States,49550843904,workday,paypal|wd1|jobs,,seed,ok,
+500,Humana,HUM,United States,49464524800,phenom,,https://careers.humana.com/us/en,detected,unverified,detected from phenompeople.com

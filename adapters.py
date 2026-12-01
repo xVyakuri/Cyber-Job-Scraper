@@ -3,24 +3,39 @@ Specified adapter for each ATS depending on:
     fetch(session, company, ats_id) -> list[Job]   (light listing, no filtering)
      enrich(session, job)                            (optional: detail call for salary/date)
 Do note that only public and unauthenticated JSON endpoints are used here.
+
+Failure policy: the first listing request of every fetch() is *strict* - a non-200 response, a
+network error or invalid JSON raises FetchError, so `process()` reports the company as errored
+instead of silently returning "0 matches". Later pages are best-effort (logged + counted in
+diagnostics). enrich() calls are strict too; the caller counts and logs the failures.
 """
 
 from __future__ import annotations
 
-import html
+import logging
+import threading
 import time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+from urllib.parse import urlparse
 
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-from filters import SEARCH_QUERIES, find_salary, parse_iso, parse_relative
+from diagnostics import DIAG
+from filters import (SEARCH_QUERIES, is_placeholder_location, parse_iso, parse_relative)
+
+log = logging.getLogger("jobscraper")
 
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/124.0 Safari/537.36")
 TIMEOUT = 25
+
+
+class FetchError(RuntimeError):
+    """A request that must succeed (first listing page, detail call) did not."""
+
 
 # Basic Job class to hold information that would appear on all adapters.
 @dataclass
@@ -37,22 +52,79 @@ class Job:
     extra: dict = field(default_factory=dict)
 
 
-def make_session() -> requests.Session:
-    s = requests.Session()
+class PoliteSession(requests.Session):
+    """requests.Session that spaces requests to the same host by at least `min_interval` seconds
+    (thread-safe), so a parallel scrape doesn't hammer one ATS tenant."""
+
+    def __init__(self, min_interval=0.2):
+        super().__init__()
+        self.min_interval = min_interval
+        self._lock = threading.Lock()
+        self._next = {}
+
+    def request(self, method, url, *a, **kw):
+        if self.min_interval > 0:
+            host = urlparse(url).netloc
+            with self._lock:
+                now = time.monotonic()
+                slot = max(now, self._next.get(host, 0.0))
+                self._next[host] = slot + self.min_interval
+            if slot > now:
+                time.sleep(slot - now)
+        return super().request(method, url, *a, **kw)
+
+
+def make_session(delay: float = 0.2) -> requests.Session:
+    s = PoliteSession(delay)
     s.headers.update({"User-Agent": UA, "Accept": "application/json, text/plain, */*"})
+    # raise_on_status=False: after the retries are used up we still get the response back,
+    # so the real status code (429/503...) gets logged instead of a generic RetryError.
     retry = Retry(total=3, backoff_factor=1.0, status_forcelist=(429, 500, 502, 503, 504),
-                  allowed_methods=None, respect_retry_after_header=True)
+                  allowed_methods=None, respect_retry_after_header=True, raise_on_status=False)
     s.mount("https://", HTTPAdapter(max_retries=retry, pool_maxsize=16))
     return s
 
 
-def _get_json(session, url, **kw):
-    r = session.get(url, timeout=TIMEOUT, **kw)
+def _fail(url, what, strict, quiet):
+    if quiet and not strict:
+        return
+    DIAG.http_failure(url, what)
+    log.warning("[%s] %s %s", DIAG.current(), what, url[:160])
+    if strict:
+        raise FetchError(f"{what} {url[:120]}")
+
+
+def _get_json(session, url, strict=False, quiet=False, **kw):
+    """GET -> parsed JSON, or None on failure. Failures are logged and counted unless `quiet`
+    (probes that expect misses). strict=True raises FetchError instead of returning None."""
+    try:
+        r = session.get(url, timeout=TIMEOUT, **kw)
+    except requests.RequestException as e:
+        _fail(url, type(e).__name__, strict, quiet)
+        return None
     if r.status_code != 200:
+        _fail(url, f"HTTP {r.status_code}", strict, quiet)
         return None
     try:
         return r.json()
     except ValueError:
+        _fail(url, "invalid JSON", strict, quiet)
+        return None
+
+
+def _post_json(session, url, strict=False, quiet=False, **kw):
+    try:
+        r = session.post(url, timeout=TIMEOUT, **kw)
+    except requests.RequestException as e:
+        _fail(url, type(e).__name__, strict, quiet)
+        return None
+    if r.status_code != 200:
+        _fail(url, f"HTTP {r.status_code}", strict, quiet)
+        return None
+    try:
+        return r.json()
+    except ValueError:
+        _fail(url, "invalid JSON", strict, quiet)
         return None
 
 
@@ -62,26 +134,26 @@ class Greenhouse:
 
     @staticmethod
     def probe(session, slug, company_name=""):
-        d = _get_json(session, f"https://boards-api.greenhouse.io/v1/boards/{slug}")
+        d = _get_json(session, f"https://boards-api.greenhouse.io/v1/boards/{slug}", quiet=True)
         return d.get("name", "") if isinstance(d, dict) else None
 
     @staticmethod
     def fetch(session, company, slug):
-        d = _get_json(session, f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs")
+        d = _get_json(session, f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs", strict=True)
         out = []
         for j in (d or {}).get("jobs", []):
+            first = j.get("first_published")
+            posted = parse_iso(first or j.get("updated_at"))
+            # updated_at can reflect re-postings/edits: keep the job but label the date.
+            extra = {"slug": slug, "id": j.get("id"), "date_fallback": not first}
             out.append(Job(company, j.get("title", ""), (j.get("location") or {}).get("name", ""),
-                           j.get("absolute_url", ""),
-                           parse_iso(j.get("first_published") or j.get("updated_at")),
-                           False, source="greenhouse", extra={"slug": slug, "id": j.get("id")}))
+                           j.get("absolute_url", ""), posted, False, source="greenhouse", extra=extra))
         return out
 
     @staticmethod
     def enrich(session, job):
         d = _get_json(session, f"https://boards-api.greenhouse.io/v1/boards/{job.extra['slug']}"
-                               f"/jobs/{job.extra['id']}", params={"pay_transparency": "true"})
-        if not d:
-            return
+                               f"/jobs/{job.extra['id']}", strict=True, params={"pay_transparency": "true"})
         job.description = d.get("content", "")
         ranges = d.get("pay_input_ranges") or []
         if ranges:
@@ -100,14 +172,16 @@ class Lever:
 
     @staticmethod
     def probe(session, slug, company_name=""):
-        d = _get_json(session, f"https://api.lever.co/v0/postings/{slug}", params={"mode": "json", "limit": 1})
+        d = _get_json(session, f"https://api.lever.co/v0/postings/{slug}",
+                      quiet=True, params={"mode": "json", "limit": 1})
         return "" if isinstance(d, list) and d else None
 
     @staticmethod
     def fetch(session, company, slug):
-        d = _get_json(session, f"https://api.lever.co/v0/postings/{slug}", params={"mode": "json"}) or []
+        d = _get_json(session, f"https://api.lever.co/v0/postings/{slug}", strict=True,
+                      params={"mode": "json"})
         out = []
-        for j in d:
+        for j in (d if isinstance(d, list) else []):
             cats = j.get("categories") or {}
             loc = ", ".join(cats.get("allLocations") or ([cats["location"]] if cats.get("location") else []))
             if j.get("workplaceType") == "remote" and "remote" not in loc.lower():
@@ -130,12 +204,12 @@ class Ashby:
 
     @staticmethod
     def probe(session, slug, company_name=""):
-        d = _get_json(session, f"https://api.ashbyhq.com/posting-api/job-board/{slug}")
+        d = _get_json(session, f"https://api.ashbyhq.com/posting-api/job-board/{slug}", quiet=True)
         return "" if isinstance(d, dict) and d.get("jobs") else None
 
     @staticmethod
     def fetch(session, company, slug):
-        d = _get_json(session, f"https://api.ashbyhq.com/posting-api/job-board/{slug}",
+        d = _get_json(session, f"https://api.ashbyhq.com/posting-api/job-board/{slug}", strict=True,
                       params={"includeCompensation": "true"}) or {}
         out = []
         for j in d.get("jobs", []):
@@ -156,19 +230,20 @@ class SmartRecruiters:
     @staticmethod
     def probe(session, slug, company_name=""):
         d = _get_json(session, f"https://api.smartrecruiters.com/v1/companies/{slug}/postings",
-                      params={"limit": 1})
+                      quiet=True, params={"limit": 1})
         if isinstance(d, dict) and d.get("totalFound", 0) > 0:
             return ((d["content"][0].get("company") or {}).get("name")) or ""
         return None
 
     @staticmethod
     def fetch(session, company, slug):
-        seen, out = set(), []
+        seen, out, first = set(), [], True
         for q in SEARCH_QUERIES:
             offset = 0
             while offset < 300:
                 d = _get_json(session, f"https://api.smartrecruiters.com/v1/companies/{slug}/postings",
-                              params={"q": q, "limit": 100, "offset": offset})
+                              strict=first, params={"q": q, "limit": 100, "offset": offset})
+                first = False
                 items = (d or {}).get("content", [])
                 for j in items:
                     if j["id"] in seen:
@@ -191,9 +266,7 @@ class SmartRecruiters:
     @staticmethod
     def enrich(session, job):
         d = _get_json(session, f"https://api.smartrecruiters.com/v1/companies/{job.extra['slug']}"
-                               f"/postings/{job.extra['id']}")
-        if not d:
-            return
+                               f"/postings/{job.extra['id']}", strict=True)
         secs = ((d.get("jobAd") or {}).get("sections") or {})
         job.description = " ".join((v or {}).get("text", "") for v in secs.values())
 
@@ -201,9 +274,10 @@ class SmartRecruiters:
 # Workday class
 class Workday:
     """ats_id = 'tenant|wdN|site'. Public CXS endpoints; date is a relative string in the list
-    ('Posted Today'), exact startDate comes from the detail call."""
+    ('Posted Today'), exact startDate comes from the detail call. Multi-location jobs show up in
+    the list as '2 Locations'; enrich() replaces that with the real place names."""
     name = "workday"
-    MAX_PAGES = 10  # 20 results/page per search term
+    MAX_PAGES = 10  # 20 results/page per search term (override with `scrape --max-pages`)
 
     @staticmethod
     def _base(ats_id):
@@ -213,22 +287,26 @@ class Workday:
     @classmethod
     def probe(cls, session, ats_id, company_name=""):
         tenant, site, base = cls._base(ats_id)
-        r = session.post(f"{base}/wday/cxs/{tenant}/{site}/jobs", timeout=TIMEOUT,
-                         json={"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": "security"})
+        try:
+            r = session.post(f"{base}/wday/cxs/{tenant}/{site}/jobs", timeout=TIMEOUT,
+                             json={"appliedFacets": {}, "limit": 1, "offset": 0, "searchText": "security"})
+        except requests.RequestException:
+            return None
         return "" if r.status_code == 200 and "jobPostings" in r.text else None
 
     @classmethod
     def fetch(cls, session, company, ats_id):
         tenant, site, base = cls._base(ats_id)
         url = f"{base}/wday/cxs/{tenant}/{site}/jobs"
-        seen, out = set(), []
+        seen, out, first = set(), [], True
         for q in SEARCH_QUERIES:
             for page in range(cls.MAX_PAGES):
-                r = session.post(url, timeout=TIMEOUT, json={
+                d = _post_json(session, url, strict=first, json={
                     "appliedFacets": {}, "limit": 20, "offset": page * 20, "searchText": q})
-                if r.status_code != 200:
+                first = False
+                if d is None:
                     break
-                postings = r.json().get("jobPostings", [])
+                postings = d.get("jobPostings", [])
                 for p in postings:
                     path = p.get("externalPath")
                     if not path or path in seen:
@@ -246,13 +324,20 @@ class Workday:
     @staticmethod
     def enrich(session, job):
         e = job.extra
-        d = _get_json(session, f"{e['base']}/wday/cxs/{e['tenant']}/{e['site']}{e['path']}")
+        d = _get_json(session, f"{e['base']}/wday/cxs/{e['tenant']}/{e['site']}{e['path']}", strict=True)
         info = (d or {}).get("jobPostingInfo") or {}
         if info.get("startDate"):
             job.posted, job.date_only = parse_iso(info["startDate"]), True
         job.description = info.get("jobDescription", "")
-        if info.get("location") and not job.location:
-            job.location = info["location"]
+        places = []
+        for p in [info.get("location")] + list(info.get("additionalLocations") or []):
+            if p and p not in places:
+                places.append(p)
+        if places and (not job.location or is_placeholder_location(job.location)):
+            job.location = "; ".join(places)
+            country = (info.get("country") or {}).get("descriptor", "")
+            if country and country.lower() not in job.location.lower():
+                job.location += f", {country}"
         if info.get("externalUrl"):
             job.url = info["externalUrl"]
 
@@ -264,16 +349,16 @@ class OracleHCM:
 
     @classmethod
     def probe(cls, session, ats_id, company_name=""):
-        return "" if cls._page(session, ats_id, "security", 1, 0) is not None else None
+        return "" if cls._page(session, ats_id, "security", 1, 0, quiet=True) is not None else None
 
     @staticmethod
-    def _page(session, ats_id, kw, limit, offset):
+    def _page(session, ats_id, kw, limit, offset, strict=False, quiet=False):
         host, site = ats_id.split("|")
         url = (f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions"
                f"?onlyData=true&expand=requisitionList.secondaryLocations"
                f"&finder=findReqs;siteNumber={site},keyword={kw},limit={limit},offset={offset},"
                f"sortBy=POSTING_DATES_DESC")
-        d = _get_json(session, url)
+        d = _get_json(session, url, strict=strict, quiet=quiet)
         if not d or not d.get("items"):
             return None
         return d["items"][0].get("requisitionList", [])
@@ -281,10 +366,11 @@ class OracleHCM:
     @classmethod
     def fetch(cls, session, company, ats_id):
         host, site = ats_id.split("|")
-        seen, out = set(), []
+        seen, out, first = set(), [], True
         for q in SEARCH_QUERIES[:5]:
             for page in range(8):
-                items = cls._page(session, ats_id, q.replace(" ", "%20"), 25, page * 25) or []
+                items = cls._page(session, ats_id, q.replace(" ", "%20"), 25, page * 25, strict=first) or []
+                first = False
                 for j in items:
                     if j["Id"] in seen:
                         continue
@@ -303,7 +389,7 @@ class OracleHCM:
         e = job.extra
         d = _get_json(session, f"https://{e['host']}/hcmRestApi/resources/latest/"
                                f"recruitingCEJobRequisitionDetails?expand=all&onlyData=true"
-                               f"&finder=ById;Id=\"{e['id']}\",siteNumber={e['site']}")
+                               f"&finder=ById;Id=\"{e['id']}\",siteNumber={e['site']}", strict=True)
         items = (d or {}).get("items") or []
         if items:
             job.description = items[0].get("ExternalDescriptionStr", "")
@@ -319,12 +405,13 @@ class Amazon:
 
     @staticmethod
     def fetch(session, company, ats_id):
-        seen, out = set(), []
+        seen, out, first = set(), [], True
         for q in SEARCH_QUERIES:
             for page in range(5):
-                d = _get_json(session, "https://www.amazon.jobs/en/search.json", params={
+                d = _get_json(session, "https://www.amazon.jobs/en/search.json", strict=first, params={
                     "base_query": q, "sort": "recent", "result_limit": 100, "offset": page * 100,
                     "country[]": "USA"}) or {}
+                first = False
                 jobs = d.get("jobs", [])
                 for j in jobs:
                     if j["id"] in seen:
